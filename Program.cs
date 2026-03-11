@@ -1,6 +1,8 @@
 ﻿using System;
+using System.ComponentModel.Design;
 using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Metrics;
+using System.Numerics;
 using System.Reflection.Emit;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -152,7 +154,126 @@ namespace topic_7_gr_12
         }
         public static void vegetables()
         {
-            List<string> vegies = new List<string>();
+            List<string> vegies = new List<string> { "CARROT", "BEET", "CELERY", "RADISH", "CABBAGE" };
+            List<string> allVegies = new List<string> {"artichoke","arugula","asparagus","bamboo shoots","bean sprouts","beetroot","belgian endive","bell pepper","bitter melon",
+            "bok choy","broccoli","broccoli rabe","brussels sprouts","burdock root","butternut squash","cabbage (green)","cabbage (red)",
+            "cabbage (savoy)","calabash","capers","carrot","cassava","cauliflower","celeriac","celery","chayote","chickpeas (green)",
+            "chinese broccoli","collard greens","corn","courgette","cucumber","daikon radish","delicata squash","dill pickle cucumber",
+            "drumstick pods","eggplant","endive","escarole","fennel","fiddlehead ferns","garlic","ginger root","green beans",
+            "green peas","habanero pepper","horseradish","hubbard squash","iceberg lettuce","jalapeño pepper","jerusalem artichoke",
+            "jicama","kale","kohlrabi","leek","lemongrass","lentil sprouts","lettuce (romaine)","lettuce (leaf)","lotus root",
+            "malabar spinach","mushroom","mushroom (portobello)","mushroom (shiitake)","mustard greens","napa cabbage",
+            "new zealand spinach","okra","onion" ,"parsnip","pattypan squash","pea shoots",
+            "poblano pepper","potato","pumpkin","purslane","radicchio","radish","rhubarb","rutabaga","scallion (green onion)",
+            "seaweed","shallot","snap peas","snow peas","sorrel","spaghetti squash","spinach","sweet corn","sweet pepper",
+            "sweet potato","swiss chard","taro root","tomatillo","tomato","turnip","water chestnut","watercress","wax beans",
+            "yam","yellow squash","zucchini"};
+            string choice = "";
+            int numbervegetable;
+            string vegetableRemove, vegetableSearch, vegetableAdd;
+            while (choice != "q")
+            {
+                Console.Clear();
+                for (int i = 0; i < vegies.Count(); i++)
+                    Console.Write(vegies[i] + ", ");
+                Console.WriteLine();
+                Console.WriteLine("press 1 to remove a vegetable by number");
+                Console.WriteLine("press 2 to remove a vegetable by value");
+                Console.WriteLine("press 3 to search for a vegetable");
+                Console.WriteLine("press 4 to add a vegetable");
+                Console.WriteLine("press 5 to sort the list");
+                Console.WriteLine("press 6 to clear the list");
+                Console.WriteLine("press q to go back");
+                choice = Console.ReadLine().ToLower().Trim();
+                if (choice == "1")
+                {
+                    Console.WriteLine("what vegetable would you like to remove? by number 1, 2, 3, etc");
+                    while (!int.TryParse(Console.ReadLine(), out numbervegetable))
+                        Console.WriteLine("Invalid input");
+                    if (numbervegetable > vegies.Count)
+                    {
+                        Console.WriteLine("that is not a option");
+                        Console.ReadLine();
+                    }
+                    if(numbervegetable < vegies.Count)
+                        vegies.RemoveAt(numbervegetable - 1);
+                   
+
+                }
+                else if(choice == "2")
+                {
+                    Console.WriteLine("what vegetable would you like to remove");
+                    vegetableRemove = Console.ReadLine().ToUpper().Trim();
+                    for (int i = 0; i < vegies.Count(); i++)
+                    {
+                        if(vegetableRemove.Contains(vegies[i]))
+                        {
+                            vegies.Remove(vegies[i]);
+                        }
+                    }
+
+                }
+                else if (choice == "3")
+                {
+                    Console.WriteLine("what vegetable do you want to search for?");
+                    vegetableSearch = Console.ReadLine().ToUpper().Trim();
+                    for (int i = 0; i < vegies.Count(); i++)
+                    {
+                        if (vegetableSearch.Contains(vegies[i]))
+                        {
+                            Console.WriteLine($"{vegetableSearch} is in position {i + 1}");
+                            Console.ReadLine();
+                        }
+
+                    }
+                }
+                else if (choice == "4")
+                {
+                    Console.WriteLine("what vegetable would you like to add?");
+                    vegetableAdd = Console.ReadLine().ToUpper().Trim();
+
+
+                    for (int i = 0; i < vegies.Count(); i++)
+                    {
+                        if (vegetableAdd.Contains(vegies[i]))
+                        {
+                            Console.WriteLine($"that vegetable is already in the list");
+                            Console.ReadLine();
+                            vegetables();
+                        }
+                    }
+                    vegetableAdd = vegetableAdd.ToLower();
+                    bool valid = false;
+                    for (int i = 0; i < allVegies.Count(); i++)
+                    {
+
+                        if (vegetableAdd.Contains(allVegies[i]))
+                        {
+                            vegetableAdd = vegetableAdd.ToUpper();
+                            vegies.Add(vegetableAdd);
+                            valid = true;
+                        }
+
+                    }
+                    if (!valid)
+                    {
+                        Console.WriteLine("thats is not a vegetabble");
+                        Console.ReadLine();
+                    }
+                    
+                }
+                else if(choice == "5")
+                {
+                    vegies.Sort();
+
+                }
+                else if (choice == "6")
+                {
+                    vegies.Clear();
+
+                }
+
+            }
         }
 
     }
