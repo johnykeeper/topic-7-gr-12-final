@@ -272,6 +272,11 @@ namespace topic_7_gr_12
                     vegies.Clear();
 
                 }
+                else
+                {
+                    Console.WriteLine("invalid input");
+                    Thread.Sleep(700);
+                }
 
             }
         }
